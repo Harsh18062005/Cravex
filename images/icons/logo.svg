@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100" height="100">
+  <defs>
+    <linearGradient id="logo-accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8C32" />
+      <stop offset="100%" stop-color="#FF6B00" />
+    </linearGradient>
+    <filter id="logo-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  
+  <!-- Outer glow ring -->
+  <circle cx="256" cy="256" r="230" fill="none" stroke="url(#logo-accent-grad)" stroke-width="12" filter="url(#logo-glow)" opacity="0.3"/>
+  <circle cx="256" cy="256" r="230" fill="none" stroke="url(#logo-accent-grad)" stroke-width="6"/>
+
+  <!-- Culinary Cloche Cloche platter -->
+  <path d="M120 330a136 136 0 0 1 272 0" fill="rgba(255, 140, 50, 0.12)" stroke="url(#logo-accent-grad)" stroke-width="14" stroke-linecap="round"/>
+  <!-- Platter line -->
+  <line x1="80" y1="355" x2="432" y2="355" stroke="url(#logo-accent-grad)" stroke-width="18" stroke-linecap="round"/>
+  <!-- Cloche handle -->
+  <path d="M236 194c0-20 40-20 40 0" fill="none" stroke="url(#logo-accent-grad)" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- Sleek Knife and Fork crossed at base -->
+  <g transform="translate(186, 380) scale(0.28)" fill="url(#logo-accent-grad)">
+    <!-- Fork -->
+    <path d="M120 40v160c0 44.2 35.8 80 80 80h20v192c0 22.1 17.9 40 40 40s40-17.9 40-40V280h20c44.2 0 80-35.8 80-80V40c0-22.1-17.9-40-40-40s-40 17.9-40 40v80h-40V40c0-22.1-17.9-40-40-40s-40 17.9-40 40v80h-40V40c0-22.1-17.9-40-40-40s-40 17.9-40 40v80h-40V40c0-22.1-17.9-40-40-40s-40 17.9-40 40z"/>
+  </g>
+</svg>

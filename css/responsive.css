@@ -1,0 +1,159 @@
+/* Responsive Styles */
+
+/* Extra Large Screens */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* Desktops and Laptops */
+@media (max-width: 1199px) {
+  .container {
+    max-width: 960px;
+  }
+  
+  /* Hero typography */
+  .hero-title {
+    font-size: 3rem !important;
+  }
+}
+
+/* Tablets and small laptops */
+@media (max-width: 991px) {
+  .container {
+    max-width: 720px;
+  }
+  
+  /* Hero Layout */
+  .hero-container {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+    padding-top: 120px !important;
+    gap: 40px;
+  }
+  
+  .hero-content {
+    order: 2;
+  }
+  
+  .hero-image-container {
+    order: 1;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .hero-title {
+    font-size: 2.6rem !important;
+  }
+  
+  /* Feature cards & counters grid */
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  .counter-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+  }
+}
+
+/* Small tablets and large mobiles */
+@media (max-width: 767px) {
+  .container {
+    max-width: 540px;
+  }
+  
+  /* Navbar */
+  .header {
+    height: 70px;
+  }
+  
+  .logo {
+    font-size: 1.3rem;
+  }
+  
+  .logo img {
+    height: 32px;
+  }
+  
+  /* Cart elements responsive */
+  .cart-table-wrapper {
+    overflow-x: auto;
+  }
+  
+  /* Grid conversions */
+  .grid-3-col {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .grid-4-col {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  /* Section spacing */
+  .section {
+    padding: 60px 0 !important;
+  }
+  
+  .section-title {
+    font-size: 2rem !important;
+  }
+}
+
+/* Small mobiles */
+@media (max-width: 575px) {
+  .container {
+    padding: 0 15px;
+  }
+  
+  .hero-title {
+    font-size: 2.2rem !important;
+  }
+  
+  .hero-subtitle {
+    font-size: 0.95rem !important;
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .counter-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .grid-4-col {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Category list responsive slider */
+  .categories-slider {
+    gap: 15px !important;
+    padding-bottom: 10px;
+  }
+  
+  .category-card {
+    min-width: 100px;
+  }
+  
+  /* Button size scaling */
+  .btn {
+    padding: 10px 22px;
+    font-size: 0.9rem;
+  }
+  
+  /* Modal responsive */
+  .modal-content-inner {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .modal-image {
+    height: 200px !important;
+  }
+  
+  /* Checkout layout */
+  .checkout-container {
+    grid-template-columns: 1fr !important;
+  }
+}

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraveX - Your Shopping Cart</title>
+  <meta name="description" content="Review your food orders. Apply coupons, edit quantities, and checkout safely with CraveX.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <style>
+    /* Cart Page Specific Styles */
+    .cart-header {
+      background: linear-gradient(135deg, rgba(18,18,18,0.95), rgba(18,18,18,0.85)), url('images/backgrounds/hero-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 140px 0 80px 0;
+      text-align: center;
+    }
+
+    .cart-section {
+      padding: 60px 0 100px 0;
+    }
+
+    .cart-container {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Table layout */
+    .cart-table-wrapper {
+      padding: 30px;
+    }
+
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .cart-table th {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .cart-table td {
+      padding: 25px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      vertical-align: middle;
+    }
+
+    .cart-item-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .cart-item-info img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: var(--border-radius-sm);
+      border: 1px solid var(--card-border);
+    }
+
+    .cart-item-details h4 {
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .cart-item-customs {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .cart-qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--border-radius-xl);
+      padding: 5px 12px;
+    }
+
+    .cart-qty-ctrl button {
+      cursor: pointer;
+      opacity: 0.7;
+      transition: var(--transition-fast);
+    }
+
+    .cart-qty-ctrl button:hover {
+      opacity: 1;
+      color: var(--primary-color);
+    }
+
+    .cart-qty-ctrl span {
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-width: 15px;
+      text-align: center;
+    }
+
+    .cart-item-price {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .cart-item-total {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .btn-remove {
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: var(--transition-fast);
+    }
+
+    .btn-remove:hover {
+      color: var(--danger-color);
+      transform: scale(1.1);
+    }
+
+    /* Summary Card layout */
+    .summary-card {
+      padding: 40px 30px;
+    }
+
+    .summary-title {
+      font-size: 1.4rem;
+      margin-bottom: 25px;
+      font-weight: 700;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .summary-row.discount {
+      color: var(--success-color);
+    }
+
+    .summary-divider {
+      border: none;
+      height: 1px;
+      background: rgba(255,255,255,0.05);
+      margin: 20px 0;
+    }
+
+    .summary-row.total {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* Coupon form styles */
+    .coupon-wrap {
+      margin-top: 25px;
+      margin-bottom: 25px;
+    }
+
+    .coupon-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .coupon-input {
+      flex: 1;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--border-radius-sm);
+      padding: 10px 15px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .coupon-input:focus {
+      border-color: var(--primary-color);
+    }
+
+    .btn-coupon {
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      border-radius: var(--border-radius-sm);
+    }
+
+    .coupon-active-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(76, 175, 80, 0.1);
+      border: 1px solid rgba(76, 175, 80, 0.2);
+      padding: 8px 12px;
+      border-radius: var(--border-radius-sm);
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--success-color);
+    }
+
+    .coupon-active-badge button {
+      cursor: pointer;
+      color: var(--danger-color);
+      font-size: 0.95rem;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      padding: 15px 0;
+      font-size: 1rem;
+      border-radius: var(--border-radius-xl);
+    }
+
+    /* Empty state */
+    .cart-empty-state {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 80px 40px;
+    }
+
+    .cart-empty-state i {
+      font-size: 4rem;
+      color: var(--text-muted);
+      margin-bottom: 25px;
+    }
+
+    .cart-empty-state h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .cart-empty-state p {
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Animation screen -->
+  <div id="page-loader">
+    <div class="loader-spinner"></div>
+    <h2 class="loader-text">CRAVEX</h2>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="images/icons/logo.svg" alt="CraveX Logo">
+        <span>Crave<span>X</span></span>
+      </a>
+
+      <nav class="nav-menu-wrapper">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="restaurants.html" class="nav-link">Restaurants</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="action-btn theme-toggle-btn" title="Toggle Theme">
+          <i class="fas fa-sun theme-toggle-icon"></i>
+        </button>
+
+        <a href="menu.html" class="action-btn" title="Wishlist">
+          <i class="far fa-heart"></i>
+          <span class="badge-count wishlist-badge">0</span>
+        </a>
+
+        <a href="cart.html" class="action-btn active" title="Shopping Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge-count cart-badge">0</span>
+        </a>
+
+        <a href="contact.html" class="btn btn-primary btn-login">Login</a>
+
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="cart-header">
+    <div class="container">
+      <h1 class="fade-in" style="font-size: 3rem; font-weight: 800; margin-bottom: 10px;">Your Gourmet Cart</h1>
+      <p class="fade-in" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">Review, modify quantities, claim special coupons, and checkout safely.</p>
+    </div>
+  </section>
+
+  <!-- Cart Section -->
+  <section class="cart-section">
+    <div class="container">
+      <div id="cart-content-wrapper" class="cart-container">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Glass Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="images/icons/logo.svg" alt="CraveX Logo">
+            <span>Crave<span>X</span></span>
+          </a>
+          <p>Experiencing premium culinary dining at home. We connect you with top-rated local chef kitchens and guarantee lightning-fast doorstep delivery.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li class="footer-link-item"><a href="index.html">Home</a></li>
+            <li class="footer-link-item"><a href="menu.html">Explore Menu</a></li>
+            <li class="footer-link-item"><a href="restaurants.html">Restaurants</a></li>
+            <li class="footer-link-item"><a href="about.html">About Company</a></li>
+            <li class="footer-link-item"><a href="contact.html">Support Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4 class="footer-heading">Top Cuisines</h4>
+          <ul class="footer-links">
+            <li class="footer-link-item"><a href="menu.html?cat=burger">Angus Burgers</a></li>
+            <li class="footer-link-item"><a href="menu.html?cat=pizza">Sourdough Pizza</a></li>
+            <li class="footer-link-item"><a href="menu.html?cat=pasta">Gourmet Pasta</a></li>
+            <li class="footer-link-item"><a href="menu.html?cat=sushi">Authentic Sushi</a></li>
+            <li class="footer-link-item"><a href="menu.html?cat=dessert">Sweet Pastries</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column footer-newsletter">
+          <h4 class="footer-heading">Newsletter</h4>
+          <p>Subscribe to receive monthly gourmet cooking newsletters, promo updates, and seasonal deals.</p>
+          <form class="newsletter-form">
+            <div class="newsletter-input-wrap">
+              <input type="email" placeholder="Your Email Address" required>
+              <button type="submit" class="btn btn-primary btn-newsletter">Join</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 CraveX. Where Every Craving Finds a Home. Designed & Developed by <strong style="color: var(--primary-color); font-weight: 700; text-shadow: 0 0 10px rgba(255,140,50,0.3);">Harsh Juneja</strong>.</p>
+        <ul class="footer-bottom-links">
+          <li class="footer-bottom-link"><a href="#">Privacy Policy</a></li>
+          <li class="footer-bottom-link"><a href="#">Terms of Service</a></li>
+          <li class="footer-bottom-link"><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <div id="back-to-top" title="Go to top">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <!-- Shared JavaScript Libraries -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Local Cart Page Display Handler -->
+  <script>
+    const CartView = {
+      init: function() {
+        this.wrapper = document.getElementById('cart-content-wrapper');
+        if (!this.wrapper) return;
+
+        this.renderView();
+        
+        // Listen to state changes
+        document.addEventListener('cartUpdated', () => this.renderView());
+        document.addEventListener('couponRemoved', () => this.renderView());
+      },
+
+      renderView: function() {
+        const cart = Cart.getCart();
+        
+        if (cart.length === 0) {
+          this.wrapper.innerHTML = `
+            <div class="glass-card cart-empty-state reveal" style="animation: fadeIn 0.5s ease forwards;">
+              <i class="fas fa-shopping-bag"></i>
+              <h3>Your Cart is Empty</h3>
+              <p>Looks like you haven't added anything to your cart yet. Explore our delicious menu items!</p>
+              <a href="menu.html" class="btn btn-primary">Browse Menu</a>
+            </div>
+          `;
+          return;
+        }
+
+        // Fetch math totals
+        const totals = Cart.getTotals();
+
+        // Render Table Columns
+        const tableRows = cart.map(item => {
+          const customs = [];
+          if (item.customizations.size) customs.push(`Size: ${item.customizations.size}`);
+          if (item.customizations.extras && item.customizations.extras.length > 0) {
+            customs.push(`Extras: ${item.customizations.extras.join(', ')}`);
+          }
+          const customsText = customs.length > 0 ? `<p class="cart-item-customs">${customs.join(' | ')}</p>` : '';
+          const customizationsJson = JSON.stringify(item.customizations);
+
+          return `
+            <tr>
+              <td>
+                <div class="cart-item-info">
+                  <img src="${item.image}" alt="${item.name}">
+                  <div class="cart-item-details">
+                    <h4>${item.name}</h4>
+                    ${customsText}
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="cart-item-price">${Utils.formatCurrency(item.customizedPrice)}</span>
+              </td>
+              <td>
+                <div class="cart-qty-ctrl">
+                  <button onclick="Cart.updateQuantity(${item.id}, '${customizationsJson.replace(/'/g, "\\'")}', ${item.quantity - 1})">
+                    <i class="fas fa-minus"></i>
+                  </button>
+                  <span>${item.quantity}</span>
+                  <button onclick="Cart.updateQuantity(${item.id}, '${customizationsJson.replace(/'/g, "\\'")}', ${item.quantity + 1})">
+                    <i class="fas fa-plus"></i>
+                  </button>
+                </div>
+              </td>
+              <td>
+                <span class="cart-item-total">${Utils.formatCurrency(item.customizedPrice * item.quantity)}</span>
+              </td>
+              <td style="text-align: right;">
+                <span class="btn-remove" onclick="Cart.removeItem(${item.id}, '${customizationsJson.replace(/'/g, "\\'")}')">
+                  <i class="far fa-trash-alt"></i>
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Build main layouts
+        this.wrapper.innerHTML = `
+          <!-- Left side: Cart List -->
+          <div class="glass-card cart-table-wrapper" style="animation: fadeIn 0.5s ease forwards;">
+            <table class="cart-table">
+              <thead>
+                <tr>
+                  <th>Product Details</th>
+                  <th>Price</th>
+                  <th>Quantity</th>
+                  <th>Total</th>
+                  <th style="text-align: right;">Remove</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tableRows}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Right side: Math Summary details -->
+          <div class="glass-card summary-card" style="animation: fadeIn 0.5s ease forwards; transition-delay: 0.1s;">
+            <h3 class="summary-title">Order Summary</h3>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span>${Utils.formatCurrency(totals.subtotal)}</span>
+            </div>
+            <div class="summary-row">
+              <span>GST (18% tax)</span>
+              <span>${Utils.formatCurrency(totals.gst)}</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Fee</span>
+              <span>${totals.deliveryFee === 0 ? 'FREE' : Utils.formatCurrency(totals.deliveryFee)}</span>
+            </div>
+            
+            ${totals.discount > 0 ? `
+              <div class="summary-row discount">
+                <span>Discount Applied</span>
+                <span>-${Utils.formatCurrency(totals.discount)}</span>
+              </div>
+            ` : ''}
+
+            <hr class="summary-divider">
+
+            <div class="summary-row total">
+              <span>Grand Total</span>
+              <span>${Utils.formatCurrency(totals.grandTotal)}</span>
+            </div>
+
+            <!-- Coupon Input Form -->
+            <div class="coupon-wrap">
+              ${totals.coupon ? `
+                <div class="coupon-active-badge">
+                  <span><i class="fas fa-tag"></i> Code <strong>${totals.coupon.code}</strong> Applied</span>
+                  <button onclick="Cart.removeCoupon()"><i class="fas fa-times-circle"></i></button>
+                </div>
+              ` : `
+                <form class="coupon-form" onsubmit="event.preventDefault(); CartView.submitCoupon()">
+                  <input type="text" id="coupon-code-input" class="coupon-input" placeholder="Enter Promo Code (e.g. CRAVEX20)">
+                  <button type="submit" class="btn btn-primary btn-coupon">Apply</button>
+                </form>
+              `}
+            </div>
+
+            <a href="checkout.html" class="btn btn-primary btn-checkout">
+              Proceed To Checkout <i class="fas fa-credit-card" style="margin-left: 8px;"></i>
+            </a>
+          </div>
+        `;
+      },
+
+      submitCoupon: function() {
+        const input = document.getElementById('coupon-code-input');
+        if (input && input.value.trim() !== '') {
+          Cart.applyCoupon(input.value);
+        }
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      CartView.init();
+    });
+  </script>
+</body>
+</html>
