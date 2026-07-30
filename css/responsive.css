@@ -56,6 +56,33 @@
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 20px !important;
   }
+
+  /* Menu Page Grid and Filters */
+  .filter-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Cart Layout */
+  .cart-container {
+    grid-template-columns: 1fr !important;
+    gap: 30px;
+  }
+
+  /* Checkout Layout */
+  .checkout-container {
+    grid-template-columns: 1fr !important;
+    gap: 30px;
+  }
+
+  /* Contact Layout */
+  .contact-container {
+    grid-template-columns: 1fr !important;
+    gap: 30px;
+  }
 }
 
 /* Small tablets and large mobiles */
@@ -98,6 +125,22 @@
   
   .section-title {
     font-size: 2rem !important;
+  }
+
+  /* Restaurants Grid */
+  .rest-grid {
+    grid-template-columns: 1fr !important;
+    gap: 30px;
+  }
+
+  /* About Page Story */
+  .about-story-container {
+    grid-template-columns: 1fr !important;
+    gap: 30px;
+  }
+
+  .story-img-wrap {
+    height: 300px !important;
   }
 }
 
@@ -151,9 +194,46 @@
   .modal-image {
     height: 200px !important;
   }
+
+  .modal-details {
+    padding: 25px 20px !important;
+  }
   
   /* Checkout layout */
   .checkout-container {
     grid-template-columns: 1fr !important;
+  }
+
+  /* Menu Page Grid and Filters on Small Mobile */
+  .filter-grid {
+    grid-template-columns: 1fr !important;
+    gap: 15px;
+  }
+  
+  .menu-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+
+  /* Payment Selector */
+  .payment-selector {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Spacing adjustment for cards padding on small screens */
+  .checkout-form-card,
+  .summary-card,
+  .checkout-summary-card,
+  .contact-form-card {
+    padding: 25px 15px !important;
+  }
+
+  .info-card {
+    padding: 20px 15px !important;
+    gap: 15px !important;
+  }
+
+  .story-img-wrap {
+    height: 220px !important;
   }
 }

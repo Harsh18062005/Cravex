@@ -160,8 +160,21 @@
   transition: var(--transition-normal);
 }
 
+/* Mobile utility classes */
+.mobile-only {
+  display: none !important;
+}
+
 /* Mobile responsive drawer */
 @media (max-width: 992px) {
+  .mobile-only {
+    display: block !important;
+  }
+
+  .nav-actions .btn-login {
+    display: none !important;
+  }
+
   .nav-toggle {
     display: flex;
   }
